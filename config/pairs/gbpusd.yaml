@@ -1,0 +1,26 @@
+# GBPUSD - ケーブル、EURUSDと高相関(~0.85)
+symbol: GBPUSD
+
+instrument:
+  pip_size: 0.0001
+  contract_size: 100000
+  quote_currency: "USD"
+  base_currency: "GBP"
+
+data:
+  dukascopy_symbol: "gbpusd"
+
+risk:
+  max_spread_pips: 2.5       # EURUSDより若干ワイド
+
+# ロンドンセッションが特に活発
+sessions:
+  asian:
+    start: 0
+    end: 7
+  london:
+    start: 7
+    end: 16
+  newyork:
+    start: 13
+    end: 22

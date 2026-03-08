@@ -1,0 +1,28 @@
+# スイングスタイル設定 (H1〜D1ベース)
+style: swing
+
+timeframes: ["H1", "H4", "D1"]
+
+position:
+  max_hold_minutes: 5760
+  sl_atr_multiplier: 2.5
+  tp_atr_multiplier: 4.0
+  trailing_start_atr: 2.0
+  trailing_step_atr: 1.0
+
+entry_model:
+  max_depth: 3
+  num_leaves: 15
+  n_estimators: 100
+  min_child_samples: 100
+  reg_alpha: 0.5
+  reg_lambda: 5.0
+  subsample: 0.7
+  colsample_bytree: 0.7
+  early_stopping_rounds: 15
+  label_horizon_minutes: 120
+  min_confidence: 0.45
+
+sl_model:
+  max_depth: 4
+  n_estimators: 150

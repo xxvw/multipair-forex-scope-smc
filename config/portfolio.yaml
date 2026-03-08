@@ -1,0 +1,18 @@
+# ポートフォリオレベルのリスク管理設定
+
+# --- エクスポージャー制限 ---
+max_total_lots: 1.0            # 全ペア合計の最大ロット
+max_correlated_exposure: 0.6   # 相関考慮後の実効エクスポージャー上限
+
+# --- ドローダウン制限 ---
+max_portfolio_dd_pct: 5.0      # ポートフォリオ全体の最大DD%
+max_total_daily_loss_pct: 3.0  # 日次最大損失%
+
+# --- ペア間相関行列（デフォルト、データから定期更新） ---
+correlations:
+  EURUSD_GBPUSD: 0.85
+  EURUSD_AUDUSD: 0.60
+  EURUSD_USDJPY: -0.30
+  GBPUSD_AUDUSD: 0.55
+  GBPUSD_USDJPY: -0.25
+  AUDUSD_USDJPY: -0.20

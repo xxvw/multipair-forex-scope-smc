@@ -1,0 +1,32 @@
+# スキャルプスタイル設定 (M1〜M5ベース)
+style: scalp
+
+timeframes: ["M1", "M5"]
+
+position:
+  max_hold_minutes: 30
+  sl_atr_multiplier: 1.0
+  tp_atr_multiplier: 1.5
+  trailing_start_atr: 0.5
+  trailing_step_atr: 0.3
+
+entry_model:
+  max_depth: 3
+  num_leaves: 7
+  n_estimators: 80
+  min_child_samples: 100
+  reg_alpha: 0.5
+  reg_lambda: 5.0
+  subsample: 0.7
+  colsample_bytree: 0.7
+  early_stopping_rounds: 15
+  label_horizon_minutes: 5
+  min_confidence: 0.40
+
+risk:
+  max_positions: 8
+  max_daily_trades: 50
+
+sl_model:
+  max_depth: 3
+  n_estimators: 100

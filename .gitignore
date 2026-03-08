@@ -1,0 +1,36 @@
+# Data & outputs
+data/
+*.parquet
+*.html
+
+# Rust build
+rust_engine/target/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Models (generated)
+*.joblib
+*.pkl
+*.pt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Env
+.env
+.venv/
+venv/

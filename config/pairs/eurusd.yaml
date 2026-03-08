@@ -1,0 +1,26 @@
+# EURUSD - 世界最大の流動性ペア
+symbol: EURUSD
+
+instrument:
+  pip_size: 0.0001
+  contract_size: 100000
+  quote_currency: "USD"
+  base_currency: "EUR"
+
+data:
+  dukascopy_symbol: "eurusd"
+
+risk:
+  max_spread_pips: 2.0       # 高流動性 → タイトスプレッド
+
+# セッション特性: ロンドン/NY重複時が最も活発
+sessions:
+  asian:
+    start: 0
+    end: 7
+  london:
+    start: 7
+    end: 16
+  newyork:
+    start: 13
+    end: 22

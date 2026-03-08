@@ -1,0 +1,26 @@
+# AUDUSD - コモディティリンク、アジアセッション活発
+symbol: AUDUSD
+
+instrument:
+  pip_size: 0.0001
+  contract_size: 100000
+  quote_currency: "USD"
+  base_currency: "AUD"
+
+data:
+  dukascopy_symbol: "audusd"
+
+risk:
+  max_spread_pips: 2.5
+
+# アジアセッションが比較的活発
+sessions:
+  asian:
+    start: 0
+    end: 7
+  london:
+    start: 7
+    end: 16
+  newyork:
+    start: 13
+    end: 22

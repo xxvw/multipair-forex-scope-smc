@@ -1,0 +1,107 @@
+# FX MultiStyle EA - Base Configuration
+# ペア別/スタイル別YAMLでオーバーライド可能
+
+# --- デフォルト通貨ペア仕様 ---
+instrument:
+  pip_size: 0.0001
+  contract_size: 100000
+  quote_currency: "USD"
+  base_currency: ""
+  margin_pct: 0.01          # 100:1 レバレッジ
+  min_lot: 0.01
+  lot_step: 0.01
+
+# --- データソース ---
+data:
+  source: "dukascopy"        # "dukascopy" or "mt5_csv"
+  base_dir: "data"
+  lookback_days: 730          # 直近2年間
+  timeframes: ["M1", "M5", "M15", "H1", "H4", "D1"]
+
+# --- デイトレードスタイル（デフォルト） ---
+position:
+  max_hold_minutes: 240      # 4時間
+  sl_atr_multiplier: 1.5     # SL = ATR(14) * this
+  tp_atr_multiplier: 2.0     # TP = ATR(14) * this
+  trailing_start_atr: 1.0    # ATR * this の含み益でトレーリング開始
+  trailing_step_atr: 0.5     # トレーリング幅
+
+# --- エントリーモデル ---
+entry_model:
+  model_type: "multiclass"    # "multiclass" or "binary_pair"
+  max_depth: 3
+  num_leaves: 15
+  n_estimators: 100
+  min_child_samples: 100
+  reg_alpha: 0.5
+  reg_lambda: 5.0
+  subsample: 0.7
+  colsample_bytree: 0.7
+  early_stopping_rounds: 15
+  label_horizon_minutes: 15  # 15分後の方向をラベル
+  min_confidence: 0.42
+
+# --- SLモデル ---
+sl_model:
+  max_depth: 4
+  n_estimators: 150
+  min_child_samples: 50
+  reg_alpha: 0.1
+  reg_lambda: 1.0
+  early_stopping_rounds: 20
+
+# --- 特徴量選択 ---
+feature_selection:
+  max_features: 30
+  correlation_threshold: 0.85
+
+# --- レジーム分類 ---
+regime:
+  update_interval_bars: 15   # M1バー15本ごとにレジーム再分類
+  lookback_bars: 50          # 分類に使うバー数
+  trending_adx_threshold: 25
+  ranging_adx_threshold: 20
+  strong_trend_adx_threshold: 40
+
+# --- Walk-Forward ---
+walk_forward:
+  train_days: 180
+  val_days: 60
+  step_days: 60
+  expanding: true
+  min_train_samples: 30000
+  min_val_samples: 5000
+  embargo_minutes: null       # null=auto(label_horizonから導出), 0=無効
+  per_fold_feature_selection: true
+
+# --- バックテスト ---
+backtest:
+  deduct_spread: true         # エントリー価格にスプレッド反映
+
+# --- リスク管理（ペア別） ---
+risk:
+  initial_balance: 1000.0
+  max_positions: 5
+  max_same_direction: 3
+  max_daily_loss_pct: 2.0
+  max_daily_trades: 50
+  max_spread_pips: 3.0
+  max_drawdown_pct: 10.0
+
+# --- セッション定義（UTC） ---
+sessions:
+  asian:
+    start: 0
+    end: 7
+  london:
+    start: 7
+    end: 16
+  newyork:
+    start: 13
+    end: 22
+
+# --- 通信 ---
+socket:
+  host: "127.0.0.1"
+  base_port: 5555
+  timeout_ms: 100
